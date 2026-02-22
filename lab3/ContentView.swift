@@ -1,24 +1,35 @@
-//
-//  ContentView.swift
-//  lab3
-//
-//  Created by UrdenVM on 22.02.2026.
-//
 
 import SwiftUI
 
+
+
+
 struct ContentView: View {
+    
+    
+    var pf: PlayingField = PlayingField();
+    
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack{
+            TimelineView(.periodic(from: Date.now ,by: 1.0)){
+                context in
+                ScrollView{
+                    VStack{
+                        Text(self.pf.logger.content).lineLimit(nil).fixedSize(horizontal: false, vertical: true)
+                        
+                    }
+                }
+                Button(action: {self.pf.play()},
+                       label: {
+                    Text("Start Game")
+                })
+            }
+            
         }
-        .padding()
     }
 }
 
-#Preview {
-    ContentView()
-}
+//#Preview {
+//    ContentView()
+//}
